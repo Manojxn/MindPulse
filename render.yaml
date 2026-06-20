@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: mindpulse-backend
+    env: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: backend
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: WHISPER_MODEL_NAME
+        value: tiny
+      - key: SENTIMENT_MODEL_NAME
+        value: distilbert-base-uncased-finetuned-sst-2-english
